@@ -1,0 +1,1550 @@
+﻿<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>VinClassroom AI TA Copilot - Pitch Deck</title>
+  <style>
+    :root {
+      --bg: #f7f9fb;
+      --surface: #ffffff;
+      --surface-2: #f2f4f6;
+      --surface-3: #eceef0;
+      --text: #191c1e;
+      --muted: #454652;
+      --soft: #757684;
+      --line: #dfe3ea;
+      --primary: #24389c;
+      --primary-2: #3f51b5;
+      --secondary: #6063ee;
+      --secondary-soft: #e1e0ff;
+      --secondary-mid: #c0c1ff;
+      --green: #0f9f73;
+      --green-soft: #dcf7ed;
+      --red: #ba1a1a;
+      --red-soft: #ffdad6;
+      --amber: #8f4700;
+      --amber-soft: #ffdcc6;
+      --purple: #7c3aed;
+      --purple-soft: #efe8ff;
+      --shadow: 0 24px 70px rgba(36, 56, 156, .10);
+      --shadow-2: 0 12px 34px rgba(36, 56, 156, .08);
+      --radius: 18px;
+      --font: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+    html, body { width: 100%; height: 100%; }
+    body {
+      margin: 0;
+      font-family: var(--font);
+      color: var(--text);
+      background: var(--bg);
+      overflow: hidden;
+    }
+
+    .deck {
+      width: 100vw;
+      height: 100vh;
+      position: relative;
+      background:
+        radial-gradient(circle at 8% 10%, rgba(192,193,255,.62), transparent 28%),
+        radial-gradient(circle at 92% 16%, rgba(220,247,237,.74), transparent 28%),
+        linear-gradient(135deg, #ffffff 0%, #f7f9fb 52%, #f0f2f7 100%);
+    }
+
+    .slide {
+      position: absolute;
+      inset: 0;
+      display: none;
+      padding: clamp(34px, 5vw, 72px);
+      overflow: hidden;
+    }
+
+    .slide.active {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      animation: slideIn .34s cubic-bezier(.2,.8,.2,1) both;
+    }
+
+    @keyframes slideIn {
+      from { opacity: 0; transform: translateY(16px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .slide::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background-image:
+        linear-gradient(rgba(36,56,156,.045) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(36,56,156,.045) 1px, transparent 1px);
+      background-size: 48px 48px;
+      mask-image: linear-gradient(120deg, transparent 0%, rgba(0,0,0,.75) 26%, rgba(0,0,0,.55) 100%);
+    }
+
+    .content {
+      position: relative;
+      z-index: 2;
+      height: 100%;
+      display: grid;
+      grid-template-rows: auto 1fr auto;
+      gap: 26px;
+    }
+
+    .topline {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      color: var(--primary);
+      font-size: 13px;
+      font-weight: 850;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      white-space: nowrap;
+    }
+
+    .brand-mark {
+      width: 26px;
+      height: 26px;
+      border-radius: 8px;
+      background: linear-gradient(135deg, var(--primary), var(--secondary));
+      box-shadow: 0 8px 18px rgba(36,56,156,.26);
+      position: relative;
+    }
+
+    .brand-mark::after {
+      content: "";
+      position: absolute;
+      inset: 7px;
+      border-radius: 4px;
+      border: 2px solid rgba(255,255,255,.92);
+    }
+
+    .page-no {
+      color: var(--soft);
+      font-size: 12px;
+      letter-spacing: .04em;
+    }
+
+    h1, h2, h3, p { margin: 0; }
+    h1 {
+      font-size: clamp(58px, 8vw, 118px);
+      line-height: .9;
+      letter-spacing: -.07em;
+      max-width: 1050px;
+      font-weight: 920;
+    }
+
+    h2 {
+      font-size: clamp(42px, 5.7vw, 82px);
+      line-height: .94;
+      letter-spacing: -.055em;
+      max-width: 1040px;
+      font-weight: 900;
+    }
+
+    h3 {
+      font-size: clamp(18px, 1.6vw, 24px);
+      line-height: 1.16;
+      letter-spacing: -.02em;
+      font-weight: 850;
+    }
+
+    .lead {
+      font-size: clamp(18px, 2vw, 28px);
+      line-height: 1.38;
+      color: var(--muted);
+      max-width: 860px;
+      margin-top: 28px;
+      font-weight: 520;
+    }
+
+    .accent { color: var(--primary); }
+    .accent2 { color: var(--secondary); }
+    .green { color: var(--green); }
+    .red { color: var(--red); }
+    .amber { color: var(--amber); }
+
+    .body {
+      display: grid;
+      align-items: center;
+      min-height: 0;
+    }
+
+    .split {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(360px, .82fr);
+      gap: clamp(28px, 5vw, 76px);
+      align-items: center;
+    }
+
+    .split.wide {
+      grid-template-columns: .9fr 1.1fr;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+      align-items: stretch;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 22px;
+      align-items: stretch;
+    }
+
+    .grid-4 {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 18px;
+      align-items: stretch;
+    }
+
+    .panel {
+      background: rgba(255,255,255,.82);
+      border: 1px solid rgba(223,227,234,.95);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow-2);
+      padding: clamp(20px, 2.3vw, 32px);
+      backdrop-filter: blur(18px);
+    }
+
+    .panel.primary {
+      background: linear-gradient(135deg, #24389c, #6063ee);
+      color: #fff;
+      border: none;
+    }
+
+    .panel.dark {
+      background: #1e2238;
+      color: #f0f3f8;
+      border-color: #3d4568;
+    }
+
+    .panel.soft-blue { background: linear-gradient(135deg, #f6f7ff, #e1e0ff); }
+    .panel.soft-green { background: linear-gradient(135deg, #f7fffb, #dcf7ed); }
+    .panel.soft-red { background: linear-gradient(135deg, #fff9f8, #ffdad6); }
+    .panel.soft-amber { background: linear-gradient(135deg, #fffaf4, #ffdcc6); }
+
+    .panel p, .panel li {
+      color: var(--muted);
+      font-size: clamp(15px, 1.25vw, 19px);
+      line-height: 1.42;
+    }
+
+    .panel.dark p, .panel.dark li,
+    .panel.primary p, .panel.primary li { color: rgba(255,255,255,.78); }
+
+    .panel-title {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .icon {
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      display: grid;
+      place-items: center;
+      background: var(--secondary-soft);
+      color: var(--primary);
+      flex: 0 0 auto;
+    }
+
+    .big-stat {
+      font-size: clamp(46px, 6vw, 92px);
+      line-height: .9;
+      letter-spacing: -.06em;
+      font-weight: 920;
+      color: var(--primary);
+      margin-bottom: 18px;
+    }
+
+    .tag-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 26px;
+    }
+
+    .tag {
+      display: inline-flex;
+      align-items: center;
+      min-height: 34px;
+      border-radius: 10px;
+      padding: 8px 12px;
+      background: rgba(225,224,255,.68);
+      color: var(--primary);
+      font-size: 14px;
+      font-weight: 780;
+      border: 1px solid rgba(192,193,255,.72);
+    }
+
+    .quote {
+      font-size: clamp(38px, 6vw, 92px);
+      line-height: .95;
+      letter-spacing: -.06em;
+      font-weight: 920;
+      max-width: 1080px;
+    }
+
+    .mini {
+      color: var(--soft);
+      font-size: 13px;
+      font-weight: 760;
+      letter-spacing: .02em;
+    }
+
+    .kicker {
+      color: var(--primary);
+      font-size: 14px;
+      font-weight: 900;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+      margin-bottom: 18px;
+    }
+
+    .metric {
+      font-size: clamp(34px, 4.4vw, 68px);
+      line-height: .92;
+      letter-spacing: -.055em;
+      font-weight: 920;
+      color: var(--primary);
+      margin-bottom: 10px;
+    }
+
+    .metric small {
+      font-size: .38em;
+      letter-spacing: 0;
+      color: var(--soft);
+    }
+
+    .table {
+      display: grid;
+      gap: 10px;
+      margin-top: 28px;
+    }
+
+    .table-row {
+      display: grid;
+      grid-template-columns: 1.05fr .72fr .72fr 1.1fr;
+      gap: 12px;
+      align-items: stretch;
+    }
+
+    .table-cell {
+      padding: 14px 16px;
+      border-radius: 14px;
+      background: rgba(255,255,255,.82);
+      border: 1px solid var(--line);
+      color: var(--muted);
+      font-size: 14px;
+      line-height: 1.34;
+      box-shadow: 0 8px 22px rgba(36,56,156,.05);
+    }
+
+    .table-row.header .table-cell {
+      background: var(--secondary-soft);
+      color: var(--primary);
+      font-size: 12px;
+      font-weight: 900;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+    }
+
+    .status-list {
+      display: grid;
+      gap: 14px;
+    }
+
+    .status-item {
+      display: grid;
+      grid-template-columns: 34px 1fr;
+      gap: 12px;
+      align-items: start;
+      padding: 14px;
+      border-radius: 16px;
+      background: rgba(255,255,255,.84);
+      border: 1px solid var(--line);
+      box-shadow: 0 10px 28px rgba(36,56,156,.06);
+    }
+
+    .check {
+      width: 34px;
+      height: 34px;
+      border-radius: 12px;
+      display: grid;
+      place-items: center;
+      color: #fff;
+      background: var(--green);
+      font-weight: 920;
+    }
+
+    .status-item h3 {
+      font-size: 18px;
+      margin-bottom: 4px;
+    }
+
+    .status-item p {
+      color: var(--muted);
+      font-size: 14px;
+      line-height: 1.36;
+    }
+
+    ul {
+      margin: 16px 0 0;
+      padding-left: 20px;
+    }
+
+    li + li { margin-top: 9px; }
+
+    .progress {
+      position: fixed;
+      z-index: 20;
+      left: 0;
+      bottom: 0;
+      height: 5px;
+      width: 100%;
+      background: rgba(36,56,156,.08);
+    }
+
+    .progress > div {
+      height: 100%;
+      width: 0;
+      background: linear-gradient(90deg, var(--primary), var(--secondary), var(--green));
+      transition: width .2s ease;
+    }
+
+    .concept-map {
+      min-height: 520px;
+      border-radius: 32px;
+      background:
+        linear-gradient(145deg, rgba(255,255,255,.92), rgba(225,224,255,.72)),
+        radial-gradient(circle at 70% 22%, rgba(96,99,238,.20), transparent 28%);
+      border: 1px solid rgba(192,193,255,.75);
+      box-shadow: var(--shadow);
+      position: relative;
+      overflow: hidden;
+      padding: 34px;
+      display: grid;
+      place-items: center;
+    }
+
+    .concept-map::before {
+      content: "";
+      position: absolute;
+      inset: 46px;
+      border: 1px dashed rgba(36,56,156,.24);
+      border-radius: 50%;
+    }
+
+    .concept-map::after {
+      content: "";
+      position: absolute;
+      width: 280px;
+      height: 280px;
+      border: 1px dashed rgba(96,99,238,.22);
+      border-radius: 50%;
+    }
+
+    .core-node {
+      width: 188px;
+      height: 188px;
+      border-radius: 36px;
+      background: linear-gradient(135deg, var(--primary), var(--secondary));
+      color: #fff;
+      display: grid;
+      place-items: center;
+      text-align: center;
+      padding: 24px;
+      font-weight: 920;
+      font-size: 22px;
+      line-height: 1.05;
+      letter-spacing: -.04em;
+      box-shadow: 0 28px 70px rgba(36,56,156,.28);
+      z-index: 2;
+    }
+
+    .sat-node {
+      position: absolute;
+      min-width: 126px;
+      padding: 12px 14px;
+      border-radius: 16px;
+      background: rgba(255,255,255,.86);
+      border: 1px solid var(--line);
+      color: var(--primary);
+      font-size: 13px;
+      font-weight: 850;
+      text-align: center;
+      box-shadow: 0 12px 30px rgba(36,56,156,.10);
+      z-index: 2;
+    }
+
+    .sat-node.n1 { top: 64px; left: 70px; }
+    .sat-node.n2 { top: 84px; right: 58px; }
+    .sat-node.n3 { left: 54px; bottom: 102px; }
+    .sat-node.n4 { right: 60px; bottom: 78px; }
+    .sat-node.n5 { top: 52%; left: 26px; transform: translateY(-50%); }
+    .sat-node.n6 { top: 50%; right: 24px; transform: translateY(-50%); }
+
+    .loop-diagram {
+      min-height: 520px;
+      border-radius: 32px;
+      background: #1e2238;
+      border: 1px solid #3d4568;
+      box-shadow: var(--shadow);
+      padding: 34px;
+      display: grid;
+      align-content: center;
+      gap: 16px;
+    }
+
+    .loop-card {
+      display: grid;
+      grid-template-columns: 52px 1fr;
+      gap: 16px;
+      align-items: center;
+      padding: 16px;
+      border-radius: 18px;
+      background: rgba(255,255,255,.075);
+      border: 1px solid rgba(255,255,255,.11);
+      color: #f0f3f8;
+    }
+
+    .loop-num {
+      width: 52px;
+      height: 52px;
+      border-radius: 16px;
+      display: grid;
+      place-items: center;
+      background: rgba(163,166,255,.22);
+      color: #c0c1ff;
+      font-weight: 920;
+    }
+
+    .loop-card h3 {
+      color: #f0f3f8;
+      font-size: 20px;
+      margin-bottom: 5px;
+    }
+
+    .loop-card p {
+      color: #c4d0e4;
+      font-size: 14px;
+      line-height: 1.35;
+      margin: 0;
+    }
+
+    .compare-stage {
+      display: grid;
+      grid-template-columns: .72fr 1.28fr;
+      gap: 30px;
+      align-items: stretch;
+      margin-top: 28px;
+    }
+
+    .chat-stream-abstract {
+      border-radius: 30px;
+      background: #1e2238;
+      border: 1px solid #3d4568;
+      box-shadow: var(--shadow);
+      padding: 28px;
+      display: grid;
+      align-content: center;
+      gap: 12px;
+      min-height: 430px;
+    }
+
+    .stream-line {
+      height: 18px;
+      border-radius: 999px;
+      background: rgba(255,255,255,.11);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .stream-line:nth-child(2n) { width: 76%; }
+    .stream-line:nth-child(3n) { width: 88%; }
+    .stream-line.hot { background: rgba(255,107,107,.24); border: 1px solid rgba(255,107,107,.3); }
+    .stream-line.warn { background: rgba(255,220,198,.22); border: 1px solid rgba(255,220,198,.24); }
+
+    .stream-caption {
+      color: #c4d0e4;
+      font-size: 16px;
+      line-height: 1.45;
+      margin-top: 14px;
+    }
+
+    .comparison-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .compare-tile {
+      min-height: 150px;
+      border-radius: 22px;
+      padding: 20px;
+      background: rgba(255,255,255,.84);
+      border: 1px solid var(--line);
+      box-shadow: 0 10px 28px rgba(36,56,156,.06);
+    }
+
+    .compare-tile.good {
+      background: linear-gradient(135deg, #ffffff, #e1e0ff);
+      border-color: rgba(192,193,255,.8);
+    }
+
+    .compare-tile .small-label {
+      font-size: 12px;
+      font-weight: 900;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+      color: var(--soft);
+      margin-bottom: 12px;
+    }
+
+    .compare-tile.good .small-label { color: var(--primary); }
+    .compare-tile h3 { font-size: 23px; margin-bottom: 8px; }
+    .compare-tile p {
+      color: var(--muted);
+      font-size: 15px;
+      line-height: 1.38;
+    }
+
+    .why-now-stage {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 34px;
+      align-items: center;
+      margin-top: 26px;
+    }
+
+    .convergence {
+      min-height: 500px;
+      border-radius: 34px;
+      background:
+        radial-gradient(circle at center, rgba(96,99,238,.24), transparent 33%),
+        linear-gradient(135deg, rgba(255,255,255,.92), rgba(225,224,255,.72));
+      border: 1px solid rgba(192,193,255,.78);
+      box-shadow: var(--shadow);
+      position: relative;
+      display: grid;
+      place-items: center;
+      overflow: hidden;
+    }
+
+    .convergence::before {
+      content: "";
+      position: absolute;
+      inset: 52px;
+      border-radius: 50%;
+      border: 1px dashed rgba(36,56,156,.22);
+    }
+
+    .center-chip {
+      width: 190px;
+      height: 190px;
+      border-radius: 42px;
+      display: grid;
+      place-items: center;
+      text-align: center;
+      padding: 22px;
+      background: linear-gradient(135deg, var(--primary), var(--secondary));
+      color: #fff;
+      font-size: 22px;
+      font-weight: 920;
+      line-height: 1.05;
+      letter-spacing: -.04em;
+      box-shadow: 0 28px 70px rgba(36,56,156,.28);
+      z-index: 2;
+    }
+
+    .force {
+      position: absolute;
+      width: 170px;
+      padding: 16px;
+      border-radius: 20px;
+      background: rgba(255,255,255,.88);
+      border: 1px solid var(--line);
+      box-shadow: 0 12px 30px rgba(36,56,156,.10);
+      z-index: 2;
+    }
+
+    .force h3 {
+      font-size: 18px;
+      color: var(--primary);
+      margin-bottom: 6px;
+    }
+
+    .force p {
+      font-size: 13px;
+      line-height: 1.33;
+      color: var(--muted);
+      margin: 0;
+    }
+
+    .force.f1 { left: 44px; top: 58px; }
+    .force.f2 { right: 38px; top: 150px; }
+    .force.f3 { left: 100px; bottom: 54px; }
+
+    .why-list {
+      display: grid;
+      gap: 16px;
+    }
+
+    .why-item {
+      display: grid;
+      grid-template-columns: 48px 1fr;
+      gap: 16px;
+      align-items: start;
+      padding: 18px;
+      border-radius: 20px;
+      background: rgba(255,255,255,.82);
+      border: 1px solid var(--line);
+      box-shadow: 0 10px 28px rgba(36,56,156,.06);
+    }
+
+    .why-dot {
+      width: 48px;
+      height: 48px;
+      border-radius: 16px;
+      display: grid;
+      place-items: center;
+      background: var(--secondary-soft);
+      color: var(--primary);
+      font-weight: 920;
+    }
+
+    .why-item h3 {
+      font-size: 21px;
+      margin-bottom: 6px;
+    }
+
+    .why-item p {
+      margin: 0;
+      color: var(--muted);
+      line-height: 1.4;
+      font-size: 15px;
+    }
+
+    .dashboard {
+      border-radius: 24px;
+      background: #1e2238;
+      box-shadow: var(--shadow);
+      overflow: hidden;
+      border: 1px solid #3d4568;
+    }
+
+    .dash-top {
+      height: 54px;
+      background: #252b4a;
+      border-bottom: 1px solid #3d4568;
+      display: flex;
+      align-items: center;
+      padding: 0 18px;
+      gap: 9px;
+    }
+
+    .window-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: #ff6b6b;
+    }
+
+    .window-dot:nth-child(2) { background: #ffdcc6; }
+    .window-dot:nth-child(3) { background: #69f6b8; }
+
+    .dash-body {
+      display: grid;
+      grid-template-columns: 190px 1fr;
+      min-height: 480px;
+    }
+
+    .dash-side {
+      background: #1a1e31;
+      border-right: 1px solid #3d4568;
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .nav-pill {
+      height: 38px;
+      border-radius: 12px;
+      background: rgba(255,255,255,.06);
+    }
+
+    .nav-pill.active {
+      background: rgba(163,166,255,.22);
+      border: 1px solid rgba(163,166,255,.35);
+    }
+
+    .dash-main {
+      padding: 20px;
+      display: grid;
+      gap: 14px;
+      align-content: start;
+    }
+
+    .risk-card {
+      display: grid;
+      grid-template-columns: 44px 1fr auto auto;
+      gap: 14px;
+      align-items: center;
+      background: rgba(255,255,255,.07);
+      border: 1px solid rgba(255,255,255,.09);
+      border-radius: 16px;
+      padding: 14px;
+    }
+
+    .student {
+      width: 42px;
+      height: 42px;
+      border-radius: 14px;
+      background: #2e3558;
+      position: relative;
+    }
+
+    .student::after {
+      content: "";
+      position: absolute;
+      right: -2px;
+      bottom: -2px;
+      width: 13px;
+      height: 13px;
+      border-radius: 50%;
+      border: 2px solid #1e2238;
+      background: #ff6b6b;
+    }
+
+    .line {
+      height: 11px;
+      border-radius: 999px;
+      background: rgba(255,255,255,.16);
+      margin: 7px 0;
+    }
+
+    .line.small { width: 58%; }
+    .risk-score {
+      color: #ff8a8a;
+      font-size: 28px;
+      font-weight: 920;
+      letter-spacing: -.04em;
+    }
+
+    .draft-btn {
+      height: 38px;
+      width: 96px;
+      border-radius: 12px;
+      background: #a3a6ff;
+    }
+
+    .pipeline {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 14px;
+      align-items: stretch;
+    }
+
+    .step {
+      background: rgba(255,255,255,.78);
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      padding: 18px;
+      min-height: 180px;
+      position: relative;
+      box-shadow: 0 10px 28px rgba(36,56,156,.06);
+    }
+
+    .step::after {
+      content: "->";
+      position: absolute;
+      top: 50%;
+      right: -14px;
+      transform: translateY(-50%);
+      color: var(--primary);
+      font-weight: 950;
+      font-size: 24px;
+    }
+
+    .step:last-child::after { display: none; }
+    .step .num {
+      color: var(--secondary);
+      font-size: 12px;
+      font-weight: 900;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+      margin-bottom: 14px;
+    }
+
+    .step p {
+      color: var(--muted);
+      font-size: 14px;
+      line-height: 1.38;
+      margin-top: 10px;
+    }
+
+    .arch {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+      align-items: stretch;
+    }
+
+    .arch .panel {
+      min-height: 350px;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .code-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 18px;
+    }
+
+    .code-tag {
+      padding: 8px 10px;
+      border-radius: 10px;
+      background: rgba(36,56,156,.08);
+      color: var(--primary);
+      font-size: 13px;
+      font-weight: 820;
+    }
+
+    .chart {
+      height: 260px;
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 16px;
+      align-items: end;
+      margin-top: 30px;
+      padding: 24px;
+      border-radius: 22px;
+      background: rgba(255,255,255,.76);
+      border: 1px solid var(--line);
+      box-shadow: var(--shadow-2);
+    }
+
+    .bar {
+      border-radius: 14px 14px 6px 6px;
+      background: linear-gradient(180deg, var(--secondary), var(--primary));
+      min-height: 42px;
+      position: relative;
+    }
+
+    .bar::after {
+      content: attr(data-label);
+      position: absolute;
+      left: 50%;
+      bottom: -30px;
+      transform: translateX(-50%);
+      white-space: nowrap;
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 760;
+    }
+
+    .score-layout {
+      display: grid;
+      grid-template-columns: .88fr 1.12fr;
+      gap: 28px;
+      align-items: stretch;
+      margin-top: 28px;
+    }
+
+    .signal-stack {
+      display: grid;
+      gap: 14px;
+    }
+
+    .signal-card {
+      display: grid;
+      grid-template-columns: 58px 1fr auto;
+      gap: 16px;
+      align-items: center;
+      padding: 18px;
+      border-radius: 18px;
+      background: rgba(255,255,255,.84);
+      border: 1px solid var(--line);
+      box-shadow: 0 10px 28px rgba(36,56,156,.06);
+    }
+
+    .signal-icon {
+      width: 58px;
+      height: 58px;
+      border-radius: 18px;
+      display: grid;
+      place-items: center;
+      background: var(--secondary-soft);
+      color: var(--primary);
+      font-weight: 920;
+      font-size: 20px;
+    }
+
+    .signal-card h3 {
+      font-size: 19px;
+      margin-bottom: 5px;
+    }
+
+    .signal-card p {
+      color: var(--muted);
+      font-size: 14px;
+      line-height: 1.35;
+      margin: 0;
+    }
+
+    .weight {
+      padding: 9px 10px;
+      border-radius: 12px;
+      background: var(--surface-2);
+      color: var(--primary);
+      font-weight: 900;
+      min-width: 54px;
+      text-align: center;
+    }
+
+    .score-board {
+      border-radius: 26px;
+      padding: 26px;
+      background: #1e2238;
+      color: #f0f3f8;
+      border: 1px solid #3d4568;
+      box-shadow: var(--shadow);
+      display: grid;
+      grid-template-rows: auto auto 1fr;
+      gap: 20px;
+    }
+
+    .score-board h3 {
+      color: #f0f3f8;
+      font-size: 24px;
+    }
+
+    .score-equation {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+    }
+
+    .score-part {
+      padding: 14px;
+      border-radius: 16px;
+      background: rgba(255,255,255,.08);
+      border: 1px solid rgba(255,255,255,.10);
+    }
+
+    .score-part .label {
+      color: #9aadcc;
+      font-size: 12px;
+      font-weight: 780;
+      margin-bottom: 8px;
+    }
+
+    .score-part .value {
+      font-size: 30px;
+      line-height: 1;
+      letter-spacing: -.04em;
+      color: #a3a6ff;
+      font-weight: 920;
+    }
+
+    .risk-preview {
+      display: grid;
+      grid-template-columns: 76px 1fr auto;
+      gap: 18px;
+      align-items: center;
+      padding: 18px;
+      border-radius: 20px;
+      background: rgba(255,255,255,.08);
+      border: 1px solid rgba(255,255,255,.12);
+    }
+
+    .risk-avatar {
+      width: 66px;
+      height: 66px;
+      border-radius: 20px;
+      background: linear-gradient(135deg, #2e3558, #3d4568);
+      position: relative;
+    }
+
+    .risk-avatar::after {
+      content: "";
+      position: absolute;
+      right: -2px;
+      bottom: -2px;
+      width: 17px;
+      height: 17px;
+      border-radius: 50%;
+      background: #ff6b6b;
+      border: 3px solid #1e2238;
+    }
+
+    .risk-preview .name {
+      color: #f0f3f8;
+      font-size: 19px;
+      font-weight: 860;
+      margin-bottom: 8px;
+    }
+
+    .risk-preview .reason {
+      color: #c4d0e4;
+      font-size: 14px;
+      line-height: 1.35;
+    }
+
+    .risk-preview .total {
+      color: #ff8a8a;
+      font-size: 48px;
+      font-weight: 940;
+      letter-spacing: -.06em;
+      text-align: right;
+    }
+
+    .thresholds {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+    }
+
+    .threshold {
+      padding: 12px;
+      border-radius: 14px;
+      background: rgba(255,255,255,.07);
+      border: 1px solid rgba(255,255,255,.10);
+      color: #c4d0e4;
+      font-size: 13px;
+      line-height: 1.35;
+    }
+
+    .threshold strong {
+      display: block;
+      color: #fff;
+      margin-bottom: 4px;
+    }
+
+    .value-formula {
+      display: grid;
+      grid-template-columns: 1fr auto 1fr auto 1fr;
+      gap: 14px;
+      align-items: center;
+      margin-top: 36px;
+    }
+
+    .formula-box {
+      padding: 22px;
+      border-radius: 18px;
+      background: #fff;
+      border: 1px solid var(--line);
+      text-align: center;
+      box-shadow: var(--shadow-2);
+      font-weight: 850;
+      color: var(--primary);
+      min-height: 96px;
+      display: grid;
+      place-items: center;
+    }
+
+    .formula-op {
+      font-size: 36px;
+      color: var(--secondary);
+      font-weight: 920;
+    }
+
+    .source {
+      font-size: 12px;
+      color: var(--soft);
+      line-height: 1.45;
+      max-width: 920px;
+    }
+
+    .closing {
+      display: grid;
+      place-items: center;
+      text-align: center;
+      height: 100%;
+    }
+
+    .closing h2 { margin: 0 auto; }
+    .closing .lead { margin-left: auto; margin-right: auto; }
+
+    .bg-orbit {
+      position: absolute;
+      width: 560px;
+      height: 560px;
+      border-radius: 50%;
+      right: -160px;
+      bottom: -220px;
+      border: 1px solid rgba(36,56,156,.12);
+      pointer-events: none;
+    }
+
+    .bg-orbit::before,
+    .bg-orbit::after {
+      content: "";
+      position: absolute;
+      border-radius: 50%;
+      border: 1px solid rgba(96,99,238,.16);
+    }
+
+    .bg-orbit::before { inset: 70px; }
+    .bg-orbit::after { inset: 150px; }
+
+    @page {
+      size: 13.333in 7.5in;
+      margin: 0;
+    }
+
+    @media print {
+      * {
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+
+      html,
+      body {
+        width: 13.333in;
+        height: auto;
+        overflow: visible;
+        background: var(--bg);
+      }
+
+      .deck {
+        width: 13.333in;
+        height: auto;
+        min-height: 0;
+        background:
+          radial-gradient(circle at 8% 10%, rgba(192,193,255,.62), transparent 28%),
+          radial-gradient(circle at 92% 16%, rgba(220,247,237,.74), transparent 28%),
+          linear-gradient(135deg, #ffffff 0%, #f7f9fb 52%, #f0f2f7 100%);
+      }
+
+      .slide,
+      .slide.active {
+        position: relative;
+        inset: auto;
+        display: grid;
+        width: 13.333in;
+        height: 7.5in;
+        min-height: 0;
+        overflow: hidden;
+        animation: none;
+        break-after: page;
+        page-break-after: always;
+      }
+
+      .slide:last-child {
+        break-after: auto;
+        page-break-after: auto;
+      }
+
+      .content {
+        height: 100%;
+      }
+
+      .progress {
+        display: none;
+      }
+    }
+
+    @media (max-width: 980px) {
+      body { overflow: auto; }
+      .deck { min-height: 100vh; height: auto; }
+      .slide.active { position: relative; min-height: 100vh; }
+      .content { min-height: calc(100vh - 70px); }
+      .split, .split.wide, .grid-3, .grid-2, .grid-4, .pipeline, .arch, .value-formula, .score-layout, .score-equation, .thresholds, .compare-stage, .comparison-grid, .why-now-stage, .table-row {
+        grid-template-columns: 1fr;
+      }
+      .step::after { display: none; }
+      .dash-body { grid-template-columns: 1fr; }
+      .dash-side { display: none; }
+      .slide { overflow: auto; }
+    }
+  </style>
+</head>
+<body>
+    <main class="deck" id="deck">
+    <section class="slide active">
+      <div class="bg-orbit"></div>
+      <div class="content">
+        <div class="topline"><div class="brand"><span class="brand-mark"></span>VinClassroom AI TA Copilot</div><div class="page-no">A20-092 - 01</div></div>
+        <div class="body split">
+          <div>
+            <h1>VinClassroom AI TA Copilot</h1>
+            <p class="lead">An early-warning workspace that helps teaching assistants detect risk, understand why, and follow up before students disappear.</p>
+            <div class="tag-row">
+              <span class="tag">Design partner pilot</span>
+              <span class="tag">TA copilot</span>
+              <span class="tag">Retention signals</span>
+            </div>
+            <p class="source" style="margin-top:28px;">Team A20-092 - Pham Viet Hoang - Phan Anh Khoi - Quach Ngoc Quang</p>
+          </div>
+          <div class="concept-map" aria-label="Conceptual product workflow illustration">
+            <div class="sat-node n1">Chat</div>
+            <div class="sat-node n2">Files</div>
+            <div class="sat-node n3">Recap</div>
+            <div class="sat-node n4">Quiz</div>
+            <div class="sat-node n5">Risk</div>
+            <div class="sat-node n6">Q&A</div>
+            <div class="core-node">VinClassroom<br>AI TA Copilot</div>
+          </div>
+        </div>
+        <div class="source">Pilot pitch deck - 10 slides - Use arrows, space, or click to navigate.</div>
+      </div>
+    </section>
+
+    <section class="slide">
+      <div class="content">
+        <div class="topline"><div class="brand"><span class="brand-mark"></span>Problem Definition</div><div class="page-no">02</div></div>
+        <div class="body">
+          <h2>Online classes lose students before anyone clearly notices.</h2>
+          <p class="lead">In a 50+ student class, risk usually appears as a pattern: absence, missed quiz, unread recap, late deadline, and weaker replies.</p>
+          <div class="grid-4" style="margin-top:34px;">
+            <div class="panel soft-red"><div class="metric">5-7<small> days</small></div><h3>Late signal</h3><p>By the time a TA checks manually, the student may already be disengaged.</p></div>
+            <div class="panel soft-amber"><div class="metric">50+<small> students</small></div><h3>High load</h3><p>One TA cannot inspect every message, quiz, recap, and deadline every morning.</p></div>
+            <div class="panel soft-blue"><div class="metric">4+</div><h3>Signal sources</h3><p>Chat, attendance, recap, quiz, and deadline data are scattered across workflows.</p></div>
+            <div class="panel soft-green"><div class="metric">ROI</div><h3>Value at risk</h3><p>Retained students x remaining tuition/LTV is the value a pilot must prove.</p></div>
+          </div>
+        </div>
+        <div class="source">Working hypothesis from product docs: learning operations happen inside chat, but chat does not understand learning risk.</div>
+      </div>
+    </section>
+
+    <section class="slide">
+      <div class="content">
+        <div class="topline"><div class="brand"><span class="brand-mark"></span>Key Insight</div><div class="page-no">03</div></div>
+        <div class="body split wide">
+          <div>
+            <p class="quote"><span class="accent">Silence alone is noise.</span><br>Silence plus decline is a retention signal.</p>
+            <p class="lead">Students do not always ask for help. They fade through patterns.</p>
+          </div>
+          <div class="grid-2">
+            <div class="panel"><h3>Absent 72h</h3><p>Behavior signal.</p></div>
+            <div class="panel"><h3>Quiz score drops</h3><p>Learning signal.</p></div>
+            <div class="panel"><h3>Unread recap</h3><p>Engagement signal.</p></div>
+            <div class="panel"><h3>Unanswered question</h3><p>Support signal.</p></div>
+          </div>
+        </div>
+        <div class="source">Product insight: risk should be detected from combined classroom behavior, not a single message.</div>
+      </div>
+    </section>
+
+    <section class="slide">
+      <div class="content">
+        <div class="topline"><div class="brand"><span class="brand-mark"></span>Risk Score</div><div class="page-no">04</div></div>
+        <div class="body">
+          <h2>Risk is explainable, not a black box.</h2>
+          <div class="score-layout">
+            <div class="signal-stack">
+              <div class="signal-card"><div class="signal-icon">A</div><div><h3>Activity decline</h3><p>Absence, inactive hours, slower response, missed deadline.</p></div><div class="weight">40%</div></div>
+              <div class="signal-card"><div class="signal-icon">L</div><div><h3>Learning decline</h3><p>Quiz score drop, incomplete practice, topic weakness.</p></div><div class="weight">35%</div></div>
+              <div class="signal-card"><div class="signal-icon">S</div><div><h3>Support gap</h3><p>Unanswered question, unread recap, no reply after follow-up.</p></div><div class="weight">25%</div></div>
+            </div>
+            <div class="score-board">
+              <h3>TA sees the reason before acting</h3>
+              <div class="score-equation">
+                <div class="score-part"><div class="label">Activity</div><div class="value">3.2</div></div>
+                <div class="score-part"><div class="label">Learning</div><div class="value">3.0</div></div>
+                <div class="score-part"><div class="label">Support</div><div class="value">2.2</div></div>
+              </div>
+              <div class="risk-preview">
+                <div class="risk-avatar"></div>
+                <div><div class="name">Student risk: high</div><div class="reason">Absent 72h, quiz down 28%, recap unread, no answer after TA reminder.</div></div>
+                <div class="total">8.4</div>
+              </div>
+              <div class="thresholds">
+                <div class="threshold"><strong>0-3</strong>Observe</div>
+                <div class="threshold"><strong>4-6</strong>Check context</div>
+                <div class="threshold"><strong>7-10</strong>Prioritize follow-up</div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="source">Pilot goal: tune weights against real outcomes instead of claiming a final predictive model today.</div>
+      </div>
+    </section>
+
+    <section class="slide">
+      <div class="content">
+        <div class="topline"><div class="brand"><span class="brand-mark"></span>Solution</div><div class="page-no">05</div></div>
+        <div class="body split">
+          <div>
+            <h2>Turn group chat into an early-warning workspace.</h2>
+            <p class="lead">VinClassroom keeps the familiar group learning experience, then adds risk ranking, context, and human-approved AI workflows for TA support.</p>
+          </div>
+          <div class="panel primary">
+            <h3 style="font-size:clamp(28px,3vw,42px);">Chat + context + AI action.</h3>
+            <p style="margin-top:20px;">Detect risk. Generate recap. Create quiz. Answer questions. Draft follow-up.</p>
+          </div>
+        </div>
+        <div class="source">Difference from normal group chat: every message can become structured learning context, but sensitive actions stay TA-approved.</div>
+      </div>
+    </section>
+
+    <section class="slide">
+      <div class="content">
+        <div class="topline"><div class="brand"><span class="brand-mark"></span>Product Features</div><div class="page-no">06</div></div>
+        <div class="body split wide">
+          <div class="dashboard">
+            <div class="dash-top"><span class="window-dot"></span><span class="window-dot"></span><span class="window-dot"></span></div>
+            <div class="dash-body">
+              <div class="dash-side"><span class="nav-pill active"></span><span class="nav-pill"></span><span class="nav-pill"></span><span class="nav-pill"></span></div>
+              <div class="dash-main">
+                <div class="risk-card"><span class="student"></span><div><div class="line"></div><div class="line small"></div></div><span class="risk-score">8.4</span><span class="draft-btn"></span></div>
+                <div class="risk-card"><span class="student"></span><div><div class="line"></div><div class="line small"></div></div><span class="risk-score" style="color:#ffc7a2;">5.8</span><span class="draft-btn"></span></div>
+                <div class="risk-card"><span class="student"></span><div><div class="line"></div><div class="line small"></div></div><span class="risk-score" style="color:#ffc7a2;">4.7</span><span class="draft-btn"></span></div>
+              </div>
+            </div>
+          </div>
+          <div>
+            <h2>One workspace for TA support.</h2>
+            <div class="grid-2" style="margin-top:28px;">
+              <div class="panel"><h3>At-risk dashboard</h3><p>Rank students by explainable risk and suggested next action.</p></div>
+              <div class="panel"><h3>Recap AI</h3><p>Summarize lessons, deadlines, and unread context.</p></div>
+              <div class="panel"><h3>Quiz AI</h3><p>Create practice from class recap and surface score drops.</p></div>
+              <div class="panel"><h3>Student Q&A</h3><p>Answer routine questions from class context and files.</p></div>
+            </div>
+          </div>
+        </div>
+        <div class="source">Sensitive actions stay human-reviewed: AI drafts, TA approves.</div>
+      </div>
+    </section>
+
+    <section class="slide">
+      <div class="content">
+        <div class="topline"><div class="brand"><span class="brand-mark"></span>Why Now</div><div class="page-no">07</div></div>
+        <div class="body split wide">
+          <div>
+            <h2>The data already exists. The workflow does not.</h2>
+            <p class="lead">Start with online test-prep centers: they already have chat, attendance, quiz, recap, files, and deadlines. The missing layer is a daily workflow that turns those signals into timely TA action.</p>
+          </div>
+          <div class="why-list">
+            <div class="why-item"><div class="why-dot">1</div><div><h3>Behavior data is available</h3><p>The pilot can start with existing operational signals instead of waiting for a new LMS migration.</p></div></div>
+            <div class="why-item"><div class="why-dot">2</div><div><h3>LLMs are useful as workflow glue</h3><p>AI can summarize context, draft messages, and explain risk while TA keeps final control.</p></div></div>
+            <div class="why-item"><div class="why-dot">3</div><div><h3>ROI can be measured locally</h3><p>The partner compares pilot classes against recent cohort baseline, not a generic benchmark.</p></div></div>
+          </div>
+        </div>
+        <div class="source">Why now: the fastest proof is not a bigger model, but a measured pilot with baseline, action logs, and outcomes.</div>
+      </div>
+    </section>
+
+    <section class="slide">
+      <div class="content">
+        <div class="topline"><div class="brand"><span class="brand-mark"></span>MVP Proof</div><div class="page-no">08</div></div>
+        <div class="body">
+          <h2>The prototype already covers the end-to-end TA journey.</h2>
+          <div class="arch" style="margin-top:38px;">
+            <div class="panel"><h3>Working UI</h3><p>Chat, TA dashboard, risk cards, recap workflow, quiz flow, and action surfaces.</p><div class="code-tags"><span class="code-tag">React</span><span class="code-tag">Vite</span><span class="code-tag">Redux</span><span class="code-tag">Socket.io</span></div></div>
+            <div class="panel"><h3>Workflow backend</h3><p>Auth, rooms, TA module, action logs, scan endpoints, and real-time events.</p><div class="code-tags"><span class="code-tag">NestJS</span><span class="code-tag">Supabase</span><span class="code-tag">Redis</span><span class="code-tag">Realtime</span></div></div>
+            <div class="panel"><h3>AI services</h3><p>RAG, quiz generation, at-risk analysis, memory, tools, and orchestration.</p><div class="code-tags"><span class="code-tag">FastAPI</span><span class="code-tag">LangGraph</span><span class="code-tag">Gemini</span><span class="code-tag">Qdrant</span></div></div>
+          </div>
+        </div>
+        <div class="source">Proof today: prototype and code path exist. Proof still needed: a real design partner baseline and post-pilot outcome data.</div>
+      </div>
+    </section>
+
+    <section class="slide">
+      <div class="content">
+        <div class="topline"><div class="brand"><span class="brand-mark"></span>Pilot Metrics</div><div class="page-no">09</div></div>
+        <div class="body">
+          <h2>We are not asking users to believe AI. We are asking to measure value.</h2>
+          <div class="table">
+            <div class="table-row header">
+              <div class="table-cell">Metric</div><div class="table-cell">Baseline</div><div class="table-cell">Target</div><div class="table-cell">Value logic</div>
+            </div>
+            <div class="table-row">
+              <div class="table-cell"><strong>Time-to-intervention</strong></div><div class="table-cell">Current manual delay</div><div class="table-cell">50% faster</div><div class="table-cell">Earlier follow-up gives students a chance to return.</div>
+            </div>
+            <div class="table-row">
+              <div class="table-cell"><strong>24h follow-up rate</strong></div><div class="table-cell">Current at-risk cases touched</div><div class="table-cell">Higher than baseline</div><div class="table-cell">Leading indicator that TA workload became actionable.</div>
+            </div>
+            <div class="table-row">
+              <div class="table-cell"><strong>Retention proxy</strong></div><div class="table-cell">Month-1 churn or week-4 retention</div><div class="table-cell">20% relative lift</div><div class="table-cell">Retained students x remaining tuition/LTV.</div>
+            </div>
+            <div class="table-row">
+              <div class="table-cell"><strong>Intervention outcome</strong></div><div class="table-cell">Reply, recap read, quiz attempt</div><div class="table-cell">Track after each action</div><div class="table-cell">Teaches which signals and messages actually work.</div>
+            </div>
+          </div>
+        </div>
+        <div class="source">Targets are pilot success criteria, not traction claims. Actual ROI must use the partner's baseline and tuition/LTV.</div>
+      </div>
+    </section>
+
+    <section class="slide">
+      <div class="content">
+        <div class="topline"><div class="brand"><span class="brand-mark"></span>Ask</div><div class="page-no">10</div></div>
+        <div class="body closing">
+          <div>
+            <h2>AI should not replace TA.</h2>
+            <p class="lead">We need one design partner to prove that earlier context creates measurable retention value.</p>
+            <div class="grid-3" style="margin-top:34px;">
+              <div class="panel"><h3>Pilot scope</h3><p>2-3 online classes, 50+ students each, running for 4-8 weeks.</p></div>
+              <div class="panel"><h3>Data needed</h3><p>Baseline retention/churn, attendance, quiz, recap, deadline, chat activity, and TA follow-up logs.</p></div>
+              <div class="panel"><h3>Success criteria</h3><p>Faster intervention, higher 24h follow-up, better retention proxy, and positive ROI formula.</p></div>
+            </div>
+          </div>
+        </div>
+        <div class="source">Team A20-092: Pham Viet Hoang, Phan Anh Khoi, Quach Ngoc Quang. Next step: baseline discovery call and pilot scope.</div>
+      </div>
+    </section>
+  </main>
+  <div class="progress"><div id="progress"></div></div>
+
+  <script>
+    const slides = Array.from(document.querySelectorAll(".slide"));
+    const progress = document.getElementById("progress");
+    let current = 0;
+
+    function show(index) {
+      current = Math.max(0, Math.min(index, slides.length - 1));
+      slides.forEach((slide, i) => slide.classList.toggle("active", i === current));
+      progress.style.width = `${((current + 1) / slides.length) * 100}%`;
+      history.replaceState(null, "", `#${current + 1}`);
+    }
+
+    function next() { show(current + 1); }
+    function prev() { show(current - 1); }
+
+    document.addEventListener("keydown", (event) => {
+      if (["ArrowRight", "PageDown", " "].includes(event.key)) {
+        event.preventDefault();
+        next();
+      }
+      if (["ArrowLeft", "PageUp"].includes(event.key)) {
+        event.preventDefault();
+        prev();
+      }
+      if (event.key === "Home") show(0);
+      if (event.key === "End") show(slides.length - 1);
+    });
+
+    document.addEventListener("click", (event) => {
+      const x = event.clientX;
+      if (x < window.innerWidth * 0.18) prev();
+      else next();
+    });
+
+    const fromHash = Number(location.hash.replace("#", ""));
+    show(Number.isFinite(fromHash) && fromHash > 0 ? fromHash - 1 : 0);
+  </script>
+</body>
+</html>
+
